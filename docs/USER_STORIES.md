@@ -59,3 +59,42 @@ _Nothing recorded yet._
 | M.RLY-T36 | 2026-11-10 | chore | closed | Crash recovery: commit the command-catalog sync (.agent/commands/*.md) and regenerated docs/USER_STORIES.md left uncommitted by the session crash | — |
 | M.RLY-T37 | 2026-11-10 | chore | closed | Adopt the shared docs-site pipeline: turn on GitHub Pages | — |
 | M.RLY-T38 | 2026-11-17 | docs | closed | Update USER_STORIES.md | — |
+| M.RLY-T39 | 2026-11-22 | feature | open | relay install: download the pinned nats-server release (version recorded in repo), verify SHA-256, install as an auto-start Windows service | — |
+| M.RLY-T40 | 2026-11-22 | feature | open | Generate nats-server config: loopback-only listener, JetStream store under %ProgramData%\MindAttic\Relay, localhost monitoring, local CA and server cert, bootstrap operator/account/relay-admin credentials; idempotent re-run | — |
+| M.RLY-T41 | 2026-11-22 | feature | open | relay status (running, version, JetStream usage, connections) and relay uninstall (keeps data unless --purge), plus tests that unauthenticated and non-TLS connections are refused | — |
+| M.RLY-T42 | 2026-11-22 | feature | open | MindAttic.Relay.Client project: NATS.Net wrapper, connection with Vault credential, reconnect with backoff, non-blocking when offline, AddMindAtticRelay(appName), test harness starting a throwaway nats-server | — |
+| M.RLY-T43 | 2026-11-22 | feature | open | Operator key creation with offline backup, per-organisation account, runbook for backing up and restoring the operator key | — |
+| M.RLY-T44 | 2026-11-22 | feature | open | Orchestrator side: publish tix.ticket.changed.<id>, serve orch.cmd.show-worker via MindAttic.Relay.Client, pipe fallback behind a setting (Core/Status/AppBus.cs, AppBusHub.cs) | — |
+| M.RLY-T45 | 2026-11-22 | feature | open | Tickets.Desktop side: subscribe to ticket changes, serve tix.cmd.open-ticket, send show-worker command, fall back to pipes behind the setting (Desktop/Bus/AppBus.cs, AppBusClient.cs) | — |
+| M.RLY-T46 | 2026-11-22 | feature | open | Throwaway prototype: two nats servers hub/leaf, spoke offline an hour, events on both sides, restore, nothing lost or doubled, KV mirror offline; automated test | — |
+| M.RLY-T47 | 2026-11-22 | feature | open | relay tail, relay streams (sizes, consumer lag) and relay dead-letters [--replay] reading the localhost monitoring endpoint | — |
+| M.RLY-T48 | 2026-11-22 | feature | open | Relay page in Orchestrator.Desktop showing servers, links, streams, lag, dead letters and a plain-words health line (cross-repo) | — |
+| M.RLY-T49 | 2026-11-22 | feature | open | Create MindAttic.Relay.Contracts project with per-app .proto files (prose, kdp, orch, tix, relay) and Grpc.Tools codegen for the first four messages, with round-trip tests | — |
+| M.RLY-T50 | 2026-11-22 | feature | open | Subjects builders and validators for <app>.<noun>.<event>[.<key>], <app>.cmd.<verb>, term.<device>.<session>.<channel>; reject bad tokens and email patterns, with tests | — |
+| M.RLY-T51 | 2026-11-22 | feature | open | RelayHeaders constants and RelayEnvelope record read/written to NATS headers, with version-skip handling (unknown type / newer version = skip) and tests; NuGet packaging to workspace feed | — |
+| M.RLY-T52 | 2026-11-22 | feature | open | Define async IClaims, IPolicySource, IMeterSink, IOrgDirectory, ISessionDirectory in Orchestrator Core at today's function boundaries | — |
+| M.RLY-T53 | 2026-11-22 | feature | open | Local* implementations over Allocate/Dispatcher, settings, UsageCutoffs, WeeklyAllowances, OrgRouting, MemberRoster, TermSessions; wire call sites, no behaviour change | — |
+| M.RLY-T54 | 2026-11-22 | feature | open | OrchestratorSettings.Hub (Mode Off, OfflineGraceMinutes 120, AcceptDispatch false) and a test that Off builds only Local* seams | — |
+| M.RLY-T55 | 2026-11-22 | feature | open | ASP.NET Core MindAttic.Orchestrator.Hub service with MindAttic.Authentication sign-in (password, TOTP), /health, own process | — |
+| M.RLY-T56 | 2026-11-22 | feature | open | devices table, enrollment pages, enroll/refresh/revoke via Relay device credentials, served as orch.cmd.* commands, with tests | — |
+| M.RLY-T57 | 2026-11-22 | feature | open | Hub TicketsDb as store of record publishing tix.ticket.changed on the TIX stream for every change | — |
+| M.RLY-T58 | 2026-11-22 | feature | open | Spoke durable consumer applying events into data/Tickets.db, local writes refused in Join, first-join rebuild keeping .prejoin, sync skipped in Join | — |
+| M.RLY-T59 | 2026-11-22 | feature | open | tix.cmd.* services for notes, status, assign, approve authorized by member role and org; replica convergence test | — |
+| M.RLY-T60 | 2026-11-22 | feature | open | tix.cmd.claim running Allocate at hub, writing assignments/ticket_work and creating lease key in leases KV bucket | — |
+| M.RLY-T61 | 2026-11-22 | feature | open | Revision-conditional renewals on presence tick, complete refused if revision moved, expiry after 3 ticks, offline grace requeue, spoke abort on lost lease | — |
+| M.RLY-T62 | 2026-11-22 | feature | open | orchestrator next --claim in Join via Relay with 10 s timeout and plain message; tests for duplicates, grace, stale complete | — |
+| M.RLY-T63 | 2026-11-22 | feature | open | deploy.ps1 publishing the hub service and hub Relay server with hub-first upgrade ordering | — |
+| M.RLY-T64 | 2026-11-22 | feature | open | Hub DB and JetStream/KV backups (relay backup) with a restore drill | — |
+| M.RLY-T65 | 2026-11-22 | feature | open | Rotation of operator signing keys and hub certificate without re-enrolling, device revocation UI, sign-in/enrollment rate limits, hub-move runbook and optional cloud relay | — |
+| M.RLY-T66 | 2026-11-22 | feature | open | Version-skew (N-1 vs N contracts) and chaos tests (hub kill, spoke sleep, clock skew) | — |
+| M.RLY-T67 | 2026-11-22 | feature | open | PublishAsync (JetStream, envelope headers, Nats-Msg-Id) and SubscribeAsync (durable consumer, ack-after-handler, bounded redelivery, dead-letter, relay_processed idempotency helper) with integration tests | — |
+| M.RLY-T68 | 2026-11-22 | feature | open | RequestAsync with timeout and plain-words failure, ServeAsync service registration with stats, KeyValue get/put/conditional update/watch, with integration tests incl. reconnect after server restart | — |
+| M.RLY-T69 | 2026-11-22 | feature | open | relay creds issue <app> writing per-app user credentials with subject permission profiles (orch, tix, prose, kdp, relay-admin) into MindAttic.Vault, and relay creds list; replace bootstrap credentials | — |
+| M.RLY-T70 | 2026-11-22 | feature | open | relay creds revoke via account revocation list (live connections drop), plus tests for permission limits, revoked disconnect, no credentials on disk, non-TLS refused | — |
+| M.RLY-T71 | 2026-11-22 | feature | open | Document the 'new cross-app messages go through Relay' standard and add tests on both sides against a throwaway server | — |
+| M.RLY-T72 | 2026-11-22 | feature | open | Generate hub config (leaf listener, cert) and spoke config (one remote, pinned hub key, own JetStream domain, source/mirror streams and KV, compression off) | — |
+| M.RLY-T73 | 2026-11-22 | feature | open | relay join <hub> / relay leave commands and link state, last seen and lag in relay status; NAT spoke joins over tailnet | — |
+| M.RLY-T74 | 2026-11-22 | feature | open | Decide and record NKey-in-Vault vs CNG-signed challenge for device identity and implement device key handling | — |
+| M.RLY-T75 | 2026-11-22 | feature | open | Enrollment API binding device public key to a member, issuing expiring credentials with auto-refresh, and revoking devices | — |
+| M.RLY-T76 | 2026-11-22 | feature | open | Auth callout service returning per-connection permissions with expiry from hub state; tests for revoked device, expired grant, callout down | — |
+| M.RLY-T77 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
