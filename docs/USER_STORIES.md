@@ -99,7 +99,7 @@ _Nothing recorded yet._
 | M.RLY-T76 | 2026-11-22 | feature | wont-do | Auth callout service returning per-connection permissions with expiry from hub state; tests for revoked device, expired grant, callout down | portfolio reset: multi-machine (leaf/hub, device creds, auth callout): out of scope for single-machine 1.0 |
 | M.RLY-T77 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
 | M.RLY-T78 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: open-ended bug hunt on a repo with no code |
-| M.RLY-T79 | 2026-11-27 | chore | open | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: MindAttic.Relay | — |
+| M.RLY-T79 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: MindAttic.Relay | e6505b3 |
 | M.RLY-T80 | 2026-11-27 | feature | open | A pinned NATS+JetStream Windows service installed and operated by the relay CLI, with per-app credentials | — |
 | M.RLY-T81 | 2026-11-27 | feature | open | MindAttic.Relay.Contracts and MindAttic.Relay.Client packages: messages, envelope, subjects, publish/subscribe and request/reply | — |
 | M.RLY-T82 | 2026-11-27 | feature | open | Orchestrator.Desktop and Tickets.Desktop exchange ticket events and commands over Relay, named pipes kept as fallback | — |
