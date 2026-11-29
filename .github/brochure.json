@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "service",
+  "tagline": "One local message bus for every MindAttic app.",
+  "summary": "MindAttic.Relay is the planned message exchange for MindAttic desktop apps: a local NATS and JetStream server, one contracts package and one client library, replacing named pipes and one-off sockets. The design is accepted; the code is not built yet.",
+  "pitchTitle": "Apps that talk to each other the same way",
+  "pitch": [
+    "Today, when one MindAttic app needs to tell another something, it opens a named pipe, polls a shared database or invents a socket. Each link is hand-built, and each one is a new way to fail. Relay is the plan to replace all of them with one bus.",
+    "Each machine runs one NATS server with JetStream as a Windows service, bound to loopback, with TLS and a credential for every app from the first connection. Apps never touch NATS directly: they publish events and send commands through `MindAttic.Relay.Client`, using message types defined once in `MindAttic.Relay.Contracts`.",
+    "The rules are written before the code. The database stays the record and a message is only the news. Delivery is at least once, so handlers are idempotent. Commands time out loudly in plain words. Poison messages land in a dead-letter stream with the reason. And nothing depends on Relay to keep working: an app whose link is down carries on with its own job.",
+    "**Status, plainly:** the architecture was accepted on 2026-10-27 and the 1.0 plan is chartered. No server, client or CLI has been built yet. This page describes what 1.0 is designed to deliver."
+  ],
+  "audience": [
+    { "title": "MindAttic app authors", "text": "One client, one set of contracts and one subject scheme instead of a custom pipe for every pair of apps." },
+    { "title": "Developers curious about local-first messaging", "text": "A worked design for running NATS and JetStream as a secured, single-machine bus for desktop apps." },
+    { "title": "The owner of the workspace", "text": "Orchestrator.Desktop and Tickets.Desktop on a sturdier bus, with today's pipe kept as a fallback." }
+  ],
+  "featuresTitle": "What 1.0 is designed to do",
+  "features": [
+    { "title": "Events and commands", "text": "Events (\"this happened\") ride JetStream, are delivered at least once and can be replayed, like `tix.ticket.changed.<id>`. Commands (\"please do this\") use request and reply with a timeout, like `tix.cmd.open-ticket`." },
+    { "title": "Versioned contracts", "text": "Every message is a Protocol Buffers type with generated C# classes. Contracts change by adding fields; a breaking change is a new `Relay-Version`, and consumers skip versions they don't know." },
+    { "title": "One envelope", "text": "Every message carries the same headers (`Nats-Msg-Id` as a UUIDv7, `Relay-Type`, `Relay-Version`, `Relay-Source`, `Relay-Correlation`, `Relay-Sent`), so routing, de-duplication and tracing never open the payload." },
+    { "title": "Secure on one machine too", "text": "Loopback only, TLS, and one NATS user per app with only the subjects it may use. Secrets live in MindAttic.Vault." },
+    { "title": "Durable consumers", "text": "One stream per app, and a durable consumer for each app that listens, so a restart picks up where it left off. Messages are acked only after the handler succeeds." },
+    { "title": "Dead letters with a reason", "text": "A message that keeps failing moves to a dead-letter stream after a set number of attempts, with why it failed." },
+    { "title": "A pinned server", "text": "The nats-server version is pinned in the repo, verified by SHA-256 and upgraded on purpose, never by surprise." },
+    { "title": "The relay CLI", "text": "Planned commands install and remove the service, report status, issue per-app credentials, tail a subject, and inspect streams and dead letters." },
+    { "title": "DI in one call", "text": "Apps are designed to register the client with `AddMindAtticRelay()` and get publish, subscribe and request/reply." }
+  ],
+  "stepsTitle": "How a message will travel",
+  "steps": [
+    { "title": "Install once", "text": "`relay install` sets up the pinned, credentialed server as a Windows service on the machine." },
+    { "title": "Define the message", "text": "Add a `.proto` contract to `MindAttic.Relay.Contracts` and get a generated C# type." },
+    { "title": "Publish or ask", "text": "An app publishes an event or sends a command through `MindAttic.Relay.Client`." },
+    { "title": "Handle it", "text": "Each listening app's durable consumer delivers the message; the handler runs, then acks." }
+  ],
+  "stack": ["NATS", "JetStream", "Protocol Buffers", "C#", ".NET", "Windows service"],
+  "ecosystem": {
+    "text": [
+      "Relay's first job is to carry what the named-pipe AppBus carries today between MindAttic.Orchestrator's dashboard and MindAttic.Tickets' desktop app: ticket-changed events and the open-ticket and show-worker commands, with the pipe kept as a fallback behind a setting.",
+      "Credentials come from MindAttic.Vault. Multi-machine links (hubs, leaf nodes and enrollment) are a later, separate decision."
+    ],
+    "related": [
+      { "name": "MindAttic.Orchestrator", "text": "The agent dashboard, Relay's first consumer" },
+      { "name": "MindAttic.Tickets", "text": "Ticket tracker whose desktop app is the second" },
+      { "name": "MindAttic.Vault", "text": "Holds each app's Relay credential" }
+    ]
+  },
+  "status": {
+    "stage": "Design",
+    "headline": "Design accepted; nothing built yet",
+    "text": "The architecture (docs/design/relay.md) was accepted on 2026-10-27 and the 1.0 charter is set: first the server and CLI, then the contracts and client packages, then Orchestrator.Desktop and Tickets.Desktop moved onto Relay.",
+    "milestone": "Relay 1.0: Orchestrator and Tickets talk over a local Relay, with the named-pipe AppBus kept as a fallback."
+  },
+  "callToAction": "Read the design"
+}
