@@ -1,26 +1,12 @@
+<!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # MindAttic.Relay
 
-The message exchange for every MindAttic app, on one machine or across many.
+The MindAttic message exchange: NATS + JetStream with shared contracts and a client library, so every MindAttic app (and every machine) talks over one asynchronous, durable bus
 
-Relay runs a NATS server with JetStream in the background on each machine. Apps send and receive messages through
-one client library and one set of shared message definitions, instead of named pipes, shared-database polling or
-one-off sockets. Machines join each other by dialling out to a hub, so nobody opens an inbound port.
+## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=MindAttic.Relay)
 
-**Status:** design accepted, nothing built yet. Read [docs/design/relay.md](docs/design/relay.md) for the
-architecture, and `docs/USER_STORIES.md` (generated from the ticket database, code `M.RLY`) for the work queue.
+Everything about MindAttic.Relay (what it is, how to set it up, configure and use it, and how it works inside) is on its page in the [MindAttic documentation wiki](https://mindattic.com/wiki/docs/index.php?title=MindAttic.Relay), the one searchable source of truth for every MindAttic project.
 
-## Planned pieces
-
-| Package / tool | What it is |
-|---|---|
-| Relay server | NATS + JetStream, installed and run as a Windows service |
-| `MindAttic.Relay.Contracts` | Protocol Buffers definitions of every message, with generated C# types |
-| `MindAttic.Relay.Client` | The one client every app uses: publish, subscribe, request/reply, key-value state |
-| `MindAttic.Relay.Outbox` | Saves a database change and its message together, then sends the message |
-| `relay` CLI | Install, status, credentials, tail a subject, dead letters |
-
-## First users
-
-1. Orchestrator.Desktop and Tickets.Desktop (today's AppBus over named pipes).
-2. KdpPublish announcing a published book and its ASIN.
-3. The hub-and-spoke epic: members' machines joined into one Orchestrator.
+- **Documentation:** [MindAttic wiki: MindAttic.Relay](https://mindattic.com/wiki/docs/index.php?title=MindAttic.Relay)
+- **Project page:** [mindattic.github.io/MindAttic.Relay](https://mindattic.github.io/MindAttic.Relay/)
+- **Documentation source:** the [`docs/`](docs/) folder of this repository, published to the wiki automatically
