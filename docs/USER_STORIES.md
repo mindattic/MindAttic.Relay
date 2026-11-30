@@ -113,3 +113,81 @@ _Nothing recorded yet._
 | M.RLY-T90 | 2026-11-27 | feature | open | Document 'new cross-app messages go through Relay', both-side tests, README/BIBLE at 1.0 | — |
 | M.RLY-T91 | 2026-11-27 | chore | open | Create MindAttic.Relay.slnx with the relay CLI console project (net10.0, Spectre.Console.Cli like the tickets CLI), an NUnit test project, run.ps1 build/deploy to R:\MindAttic\Apps\MindAttic.Relay, and .editorconfig/Directory.Build.props; relay --help runs | — |
 | M.RLY-T92 | 2026-11-27 | chore | open | Publish MindAttic.Relay.Contracts and MindAttic.Relay.Client 1.0.0 to the workspace NuGet feed, deploy relay.exe with run.ps1, run relay install on the main PC, and update README status and docs/BIBLE.md verified state | — |
+| M.RLY-T93 | 2026-11-27 | feature | wont-do | MS-8 check #3 (exists) fails: relay.exe deployed under R:\MindAttic\Apps\MindAttic.Relay (Contracts and Client 1.0.0 on the workspace NuGet feed) | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| M.RLY-T94 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | de61d4a |
+| M.RLY-T95 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| M.RLY-T96 | 2026-11-30 | feature | closed | The accepted Relay architecture: NATS + JetStream, contracts, client, security, delivery rules, versioning, hub-and-spoke mapping | built: docs/design/relay.md (ba9744e) |
+| M.RLY-T97 | 2026-11-30 | feature | closed | docs/design/relay.md accepted by the owner 2026-10-27 | built: ba9744e, 3891ecd |
+| M.RLY-T98 | 2026-11-30 | feature | open | Outbox package, a second real producer (KdpPublish), key-value state in the client, the Orchestrator Relay page, 1.1 shipped | — |
+| M.RLY-T99 | 2026-11-30 | feature | open | MindAttic.Relay.Outbox: a database change and its event saved together, then published | — |
+| M.RLY-T100 | 2026-11-30 | feature | open | As an app author, I save a database change and its outgoing event in one EF Core transaction, and a background dispatcher publishes it with Nats-Msg-Id = the outbox row id and marks it sent, so a crash can neither lose nor double the event | from M.RLY-T7 |
+| M.RLY-T101 | 2026-11-30 | feature | open | KdpPublish publishes prose.book.published; Prose refreshes on it | — |
+| M.RLY-T102 | 2026-11-30 | feature | open | As KdpPublish, I announce prose.book.published (slug, ASIN, Amazon URL, KDP title id) through the outbox in the same transaction that writes the ASIN, so other apps hear about it without polling | from M.RLY-T9 |
+| M.RLY-T103 | 2026-11-30 | feature | open | As the owner, Prose Hub and Writer show a newly published book's ASIN and link as soon as prose.book.published arrives, instead of on the next re-read | from M.RLY-T9 |
+| M.RLY-T104 | 2026-11-30 | feature | open | Key-value bucket access in MindAttic.Relay.Client | — |
+| M.RLY-T105 | 2026-11-30 | feature | open | As an app author, I get, put, delete and watch keys in a JetStream KV bucket, with updates conditional on the last revision, so shared state (presence, policy, leases) has one safe API | from M.RLY-T5/T68 |
+| M.RLY-T106 | 2026-11-30 | feature | open | A Relay page in Orchestrator.Desktop | — |
+| M.RLY-T107 | 2026-11-30 | feature | open | As the owner, I see a Relay page in Orchestrator.Desktop with the server, streams, consumer lag, dead letters and a plain-words health line, so I don't need the CLI to know Relay is healthy | from M.RLY-T12/T48 |
+| M.RLY-T108 | 2026-11-30 | feature | open | Fit and finish, docs current, packages 1.1.0 published, owner sign-off | — |
+| M.RLY-T109 | 2026-11-30 | feature | open | As the owner, I get Contracts, Client and Outbox 1.1.0 on the workspace feed, relay.exe redeployed, docs/ and BIBLE verified state current, and I sign off a book publish reaching Prose over Relay | — |
+| M.RLY-T110 | 2026-11-30 | feature | open | Machines join a hub by dialling out; each spoke keeps working offline in its own JetStream domain | — |
+| M.RLY-T111 | 2026-11-30 | feature | open | Prove the hub/leaf, domains, source and mirror design before anything depends on it | — |
+| M.RLY-T112 | 2026-11-30 | feature | open | As the architect, an automated throwaway test runs two nats servers as hub and leaf, keeps the spoke offline an hour with events on both sides, restores the link, and shows nothing lost or doubled and the KV mirror served offline | from M.RLY-T46 |
+| M.RLY-T113 | 2026-11-30 | feature | open | Generated configs for the hub listener and the spoke remote | — |
+| M.RLY-T114 | 2026-11-30 | feature | open | As the owner, relay install --hub generates the hub config: leaf listener with a real or local-CA certificate, JetStream domain hub, sourced spoke streams | from M.RLY-T72 |
+| M.RLY-T115 | 2026-11-30 | feature | open | As the owner, a spoke config has one remote with the pinned hub key, its own JetStream domain, mirrored hub KV buckets and compression off on terminal links | from M.RLY-T72 |
+| M.RLY-T116 | 2026-11-30 | feature | open | relay join / relay leave and link state | — |
+| M.RLY-T117 | 2026-11-30 | feature | open | As the owner, relay join <hub> and relay leave connect or disconnect this machine, over the tailnet or WebSocket on 443, and relay status shows link state, last seen and lag | from M.RLY-T73 |
+| M.RLY-T118 | 2026-11-30 | feature | open | Operator custody, revocation and short-lived device credentials with auth callout; 2.0 shipped | — |
+| M.RLY-T119 | 2026-11-30 | feature | open | Operator and account keys handled safely | — |
+| M.RLY-T120 | 2026-11-30 | feature | open | As the owner, the operator key is created offline with a backup and a restore runbook, and each organisation gets its own account, so losing the main PC never loses the network | from M.RLY-T43 |
+| M.RLY-T121 | 2026-11-30 | feature | open | Credentials can be revoked live | — |
+| M.RLY-T122 | 2026-11-30 | feature | open | As the owner, relay creds revoke <user> adds it to the account revocation list and its live connections drop; tests prove permission limits, no credentials on disk and non-TLS refused | from M.RLY-T70 |
+| M.RLY-T123 | 2026-11-30 | feature | open | Enrolled devices get short-lived credentials and per-connection permissions | — |
+| M.RLY-T124 | 2026-11-30 | feature | open | As the architect, device identity is decided (NKey in Vault vs CNG-signed challenge), recorded in the design and implemented | from M.RLY-T74 |
+| M.RLY-T125 | 2026-11-30 | feature | open | As a member, enrolling a device binds its public key to me and issues expiring credentials that refresh on their own; the owner can revoke a device | from M.RLY-T75 |
+| M.RLY-T126 | 2026-11-30 | feature | open | As the hub, an auth callout service decides each connection's permissions with an expiry from hub state; tests cover a revoked device, an expired grant and the callout being down | from M.RLY-T76 |
+| M.RLY-T127 | 2026-11-30 | feature | open | Two machines joined, docs current, owner sign-off | — |
+| M.RLY-T128 | 2026-11-30 | feature | open | As the owner, two of my machines are joined to one hub, a spoke survives an hour offline without losing events, the docs and runbooks are current, and 2.0.0 packages and relay.exe are published | — |
+| M.RLY-T129 | 2026-11-30 | feature | open | Orchestrator hub seams, the hub service and joining from a spoke | — |
+| M.RLY-T130 | 2026-11-30 | feature | open | Seams in Orchestrator Core with local implementations; no behaviour change | — |
+| M.RLY-T131 | 2026-11-30 | feature | open | As the architect, Orchestrator Core calls IClaims, IPolicySource, IMeterSink, IOrgDirectory and ISessionDirectory at today's function boundaries | from M.RLY-T13/T52 |
+| M.RLY-T132 | 2026-11-30 | feature | open | As the owner, Local* implementations over today's Allocate, settings, cutoffs, allowances, routing, roster and TermSessions keep single-machine behaviour identical | from M.RLY-T53 |
+| M.RLY-T133 | 2026-11-30 | feature | open | As the owner, OrchestratorSettings.Hub (Mode Off, OfflineGraceMinutes 120, AcceptDispatch false) defaults to Off and Off builds only the Local seams | from M.RLY-T54 |
+| M.RLY-T134 | 2026-11-30 | feature | open | MindAttic.Orchestrator.Hub on the hub machine | — |
+| M.RLY-T135 | 2026-11-30 | feature | open | As a member, I sign in to the hub service with MindAttic.Authentication (password, TOTP); it has /health and runs as its own process, serving Relay commands | from M.RLY-T15/T55 |
+| M.RLY-T136 | 2026-11-30 | feature | open | As a member, I enroll, refresh and revoke my devices from the hub's pages, backed by Relay device credentials and a devices table | from M.RLY-T56 |
+| M.RLY-T137 | 2026-11-30 | feature | open | The daemon joins its machine to the hub | — |
+| M.RLY-T138 | 2026-11-30 | feature | open | As the owner, the Orchestrator daemon supervises the machine's Relay leaf link and publishes presence each tick; its state survives offline in the spoke's JetStream domain | from M.RLY-T16 |
+| M.RLY-T139 | 2026-11-30 | feature | open | As the owner, orchestrator hub host\|join\|status\|leave\|devices wrap relay join/leave and the hub service, and the dashboard shows a hub chip (Off, Connected, Offline since) | from M.RLY-T17 |
+| M.RLY-T140 | 2026-11-30 | feature | open | Presence, meters, org view and terminal streams across machines | — |
+| M.RLY-T141 | 2026-11-30 | feature | open | Spokes publish presence and meters; the hub merges them | — |
+| M.RLY-T142 | 2026-11-30 | feature | open | As the owner, spokes publish CLI roster, masked sessions, meter readings and agent summaries; the hub merges meters per login and serves org presence and usage as Relay commands | from M.RLY-T18 |
+| M.RLY-T143 | 2026-11-30 | feature | open | As the owner, the dashboard org view and /org usage cover every joined machine, remote people read-only, with members and orgs mirrored through the roster KV bucket | from M.RLY-T19 |
+| M.RLY-T144 | 2026-11-30 | feature | open | Watching and driving terminals on other machines safely | — |
+| M.RLY-T145 | 2026-11-30 | feature | open | As a viewer, I attach to a session on another machine: masked TermHost frames on term.<device>.<session>.out, replay from TermHost's ring by command, input on .in only for interact | from M.RLY-T20 |
+| M.RLY-T146 | 2026-11-30 | feature | open | As the owner, grants and audit live at the hub and are enforced by expiring auth-callout permissions on term subjects, with the spoke re-checking the hub's signed decision | from M.RLY-T21 |
+| M.RLY-T147 | 2026-11-30 | feature | open | As a session owner, the first interact under a grant asks me with a toast; no answer in 30 s means watch-only | from M.RLY-T22 |
+| M.RLY-T148 | 2026-11-30 | feature | open | As the owner, Team Wall and TermViewer list org sessions from the presence bucket beside peer-to-peer remotes | from M.RLY-T23 |
+| M.RLY-T149 | 2026-11-30 | feature | open | One ticket store at the hub, leases, central pacing policy and opt-in remote dispatch | — |
+| M.RLY-T150 | 2026-11-30 | feature | open | The hub is the ticket store of record; spokes keep a replica | — |
+| M.RLY-T151 | 2026-11-30 | feature | open | As the hub, every ticket change is a tix.ticket.changed event on the TIX stream from the hub TicketsDb, the store of record | from M.RLY-T24/T57 |
+| M.RLY-T152 | 2026-11-30 | feature | open | As a spoke, a durable consumer keeps data/Tickets.db as a replica for the hooks; local writes are refused while joined; first join rebuilds and keeps .prejoin | from M.RLY-T58 |
+| M.RLY-T153 | 2026-11-30 | feature | open | As a member, notes, status, assign and approve are tix.cmd.* commands authorised by role and org; replicas converge | from M.RLY-T59 |
+| M.RLY-T154 | 2026-11-30 | feature | open | As a member, the tickets CLI and Tickets Desktop send writes to the hub when joined and say plainly they are read-only when it can't be reached | from M.RLY-T26 |
+| M.RLY-T155 | 2026-11-30 | feature | open | Ticket claims as fenced leases | — |
+| M.RLY-T156 | 2026-11-30 | feature | open | As the hub, tix.cmd.claim runs Allocate and writes the lease into the leases KV bucket | from M.RLY-T25/T60 |
+| M.RLY-T157 | 2026-11-30 | feature | open | As the hub, each renewal and completion is a revision-conditional update; a moved revision refuses completion, a lease expires after 3 ticks and requeues after the offline grace, and the spoke aborts on a lost lease | from M.RLY-T61 |
+| M.RLY-T158 | 2026-11-30 | feature | open | As an agent, orchestrator next --claim works through the hub with a 10 s timeout and a plain message; tests cover duplicates, grace and stale completes | from M.RLY-T62 |
+| M.RLY-T159 | 2026-11-30 | feature | open | Pacing policy and dispatch decided at the hub | — |
+| M.RLY-T160 | 2026-11-30 | feature | open | As the owner, cutoffs, allowances, pace target, routing and weekly reserve live in the hub's policy bucket, mirrored to every spoke so the last policy holds offline | from M.RLY-T27 |
+| M.RLY-T161 | 2026-11-30 | feature | open | As the owner, a login live on several machines has its allowance split across them as AllowanceShare entries | from M.RLY-T28 |
+| M.RLY-T162 | 2026-11-30 | feature | open | As a machine owner, my spoke serves orch.cmd.dispatch.<device> only when I set AcceptDispatch; cross-machine rebalance and API-key failover go only to key-holder spokes | from M.RLY-T29 |
+| M.RLY-T163 | 2026-11-30 | feature | open | Deploy, back up, rotate and harden the hub; ship the finished product | — |
+| M.RLY-T164 | 2026-11-30 | feature | open | Running the hub safely | — |
+| M.RLY-T165 | 2026-11-30 | feature | open | As the owner, run.ps1 publishes the hub service and hub Relay server with hub-first upgrade ordering | from M.RLY-T30/T63 |
+| M.RLY-T166 | 2026-11-30 | feature | open | As the owner, relay backup saves the hub DB and JetStream/KV state, with a tested restore drill | from M.RLY-T64 |
+| M.RLY-T167 | 2026-11-30 | feature | open | As the owner, operator signing keys and the hub certificate rotate without re-enrolling; device revocation has a UI; sign-in and enrollment are rate-limited; a hub-move runbook exists | from M.RLY-T65 |
+| M.RLY-T168 | 2026-11-30 | feature | open | As the architect, version-skew (N-1 vs N contracts) and chaos cases (hub killed, spoke asleep, clock skew) are covered by tests | from M.RLY-T66 |
+| M.RLY-T169 | 2026-11-30 | feature | open | The finished product: members' machines joined into one Orchestrator | — |
+| M.RLY-T170 | 2026-11-30 | feature | open | As the owner, members' machines are joined into one Orchestrator over Relay: org presence, terminals, tickets and pacing work across machines and single-machine behaviour is unchanged; docs and runbooks current; I sign it off | — |

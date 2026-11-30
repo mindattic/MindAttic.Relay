@@ -35,11 +35,18 @@ Each line is also a `tickets milestone check`.
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 900 | M.RLY-T80 Relay server and CLI | Pinned, credentialed, loopback NATS+JetStream service and the `relay` CLI | M.RLY-T83 Install and run server (990), M.RLY-T84 Per-app credentials (980), M.RLY-T85 Diagnostics CLI (970) |
-| 800 | M.RLY-T81 Contracts and client | `MindAttic.Relay.Contracts` and `MindAttic.Relay.Client` packages | M.RLY-T86 Contracts package (890), M.RLY-T87 Client library (880) |
-| 700 | M.RLY-T82 AppBus on Relay | Orchestrator.Desktop and Tickets.Desktop on Relay, pipe fallback; 1.0 shipped | M.RLY-T88 Orchestrator side (790), M.RLY-T89 Tickets.Desktop side (780), M.RLY-T90 Relay standard and docs (770) |
+| 1000 | M.RLY-T80 Relay server and CLI | Pinned, credentialed, loopback NATS+JetStream service and the `relay` CLI | M.RLY-T83 Install and run server (1090), M.RLY-T84 Per-app credentials (1080), M.RLY-T85 Diagnostics CLI (1070) |
+| 900 | M.RLY-T81 Contracts and client | `MindAttic.Relay.Contracts` and `MindAttic.Relay.Client` packages | M.RLY-T86 Contracts package (990), M.RLY-T87 Client library (980) |
+| 800 | M.RLY-T82 AppBus on Relay | Orchestrator.Desktop and Tickets.Desktop on Relay, pipe fallback; 1.0 shipped | M.RLY-T88 Orchestrator side (890), M.RLY-T89 Tickets.Desktop side (880), M.RLY-T90 Relay standard and docs, the polish-and-release feature (870) |
+
+After MS-8 the release sequence continues in `docs/SPEC.md` §7: MS-113 Relay 1.1 durable producers (epic M.RLY-T98,
+700), MS-114 Relay 2.0 across machines (M.RLY-T110 600, M.RLY-T118 500), MS-115 Relay 3.0 hub-and-spoke Orchestrator
+(M.RLY-T129 400, M.RLY-T140 300, M.RLY-T149 200, M.RLY-T163 100), the finished product. All of it is approved and
+queued below MS-8.
+
 ## 5. Out of scope (not before this milestone)
-A new request that lands here is filed `proposed`, never approved automatically.
+Everything below is planned in a later milestone of the release sequence (`docs/SPEC.md` §7) and queued after MS-8;
+what is never in the product is listed in `docs/SPEC.md` §2.2.
 - **Across machines**: hub and leaf nodes, JetStream domains, source/mirror, `relay join|leave`, the hub/leaf
   prototype (old M.RLY-T10, T46, T72, T73). Nothing at this milestone needs a second machine.
 - **Device credentials and auth callout** (old T11, T74–T76): only matter once machines join.
@@ -53,7 +60,8 @@ A new request that lands here is filed `proposed`, never approved automatically.
 - **Relay page in Orchestrator.Desktop** (old T48): the `relay` CLI diagnostics are enough for 1.0.
 - **Key-value buckets in the client** (part of old T68): no 1.0 consumer uses them.
 - **Open-ended bug hunts** (old T78): real bugs get their own ticket once there is code.
-- Browser or phone clients, exactly-once delivery, replacing any app's database (design §12).
+- Browser or phone clients, exactly-once delivery, replacing any app's database (design §12): never in the product
+  (`docs/SPEC.md` §2.2).
 
 ## 6. Current verified state
 Nothing built. The repo holds the design (`docs/design/relay.md`, accepted 2026-10-27, commit ba9744e), README,
@@ -66,3 +74,4 @@ AGENTS.md and the generated `docs/USER_STORIES.md`. The named-pipe AppBus that t
 - Triage: 68 open → done 0, duplicate 0, wont-do 54 (including the 7 old container tickets), kept 14, new tasks 2 (M.RLY-T91 solution scaffold, M.RLY-T92 ship 1.0), under 3 new epics and 8 new features.
 - M.ORCH-T1201 (Orchestrator's story for the same AppBus move, children M.ORCH-T1923..T1925) was re-parented from the
   closed M.RLY-T2 to M.RLY-T82; it overlaps M.RLY-T44/T45 and is left for the Orchestrator triage to merge or close.
+- 2026-11-30 — MAT-T360 consolidation: 27 open → done 0, superseded 0, wont-do 0, kept 27 (3 epics, 8 features, 16 tasks; nothing is built yet and nothing else replaces Relay). Spec: built 1, active 16, next milestones 44 stories (MS-113, MS-114, MS-115). MS-8 epics re-stamped 1000/900/800 so the active milestone stays first.
