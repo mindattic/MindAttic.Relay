@@ -11,6 +11,8 @@ status: living
 > line is `docs/design/relay.md` (accepted 2026-10-27).
 
 ## 1. Product definition
+**In the ecosystem** (`docs/ECOSYSTEM.md` at the workspace root): Platform: owns **app-to-app messages** (one local bus, later one hub across members' machines).
+
 Relay is the one way MindAttic apps send each other messages, on one machine or across many: a NATS + JetStream
 server on every machine, one Protocol Buffers contracts package, one client library, an outbox package and the
 `relay` CLI. It replaces named-pipe AppBus, shared-database polling and hand-built sockets. Finished, it carries the
@@ -58,7 +60,7 @@ In MS-8 the leaves are already `level:task` tickets.
   versioning and the hub-and-spoke mapping.
   Evidence: ba9744e, 3891ecd (M.RLY-T31).
 
-### E1. Relay server and CLI — M.RLY-T80 — MS-8
+### E1. A local message bus runs — M.RLY-T80 — MS-8
 A pinned, credentialed, loopback NATS + JetStream service installed and operated by the `relay` CLI.
 
 #### F1.1 Install and run server — M.RLY-T83 — MS-8
@@ -87,7 +89,7 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
   As the owner, `relay tail <subject>`, `relay streams` (sizes, consumer lag) and `relay dead-letters [--replay]` read
   the localhost monitoring endpoint.
 
-### E2. Contracts and client — M.RLY-T81 — MS-8
+### E2. Apps exchange typed messages — M.RLY-T81 — MS-8
 #### F2.1 Contracts package — M.RLY-T86 — MS-8
 - **S2.1.1 Envelope and headers** — M.RLY-T51 — MS-8
   As an app author, `RelayHeaders` and `RelayEnvelope` read and write the six envelope headers, and a consumer skips an
@@ -111,7 +113,7 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
   As an app author, `RequestAsync` times out with a plain-words failure and `ServeAsync` registers a NATS service with
   stats. Acceptance: works again after a server restart.
 
-### E3. AppBus on Relay — M.RLY-T82 — MS-8
+### E3. Orchestrator and Tickets talk over Relay — M.RLY-T82 — MS-8
 #### F3.1 Orchestrator side — M.RLY-T88 — MS-8
 - **S3.1.1 Orchestrator on Relay** — M.RLY-T44 — MS-8
   As the owner, Orchestrator publishes `tix.ticket.changed.<id>` and serves `orch.cmd.show-worker` over Relay, with the
@@ -130,7 +132,7 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
   As the owner, Contracts and Client 1.0.0 are on the workspace feed, `relay.exe` is deployed and installed on the main
   PC, and docs/BIBLE verified state is current. Acceptance: MS-8's sign-off check.
 
-### E4. Durable producers — M.RLY-T98 — MS-113
+### E4. Producers never lose messages — M.RLY-T98 — MS-113
 #### F4.1 Outbox package — M.RLY-T99 — MS-113
 - **S4.1.1 Transactional outbox** — M.RLY-T100 — MS-113
   As an app author, a database change and its event are saved in one EF Core transaction and a dispatcher publishes it
@@ -152,8 +154,8 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
   As the owner, Contracts, Client and Outbox 1.1.0 are published, `relay.exe` redeployed, docs current, and I sign
   off a book publish reaching Prose over Relay.
 
-### E5. Hub and leaf links — M.RLY-T110 — MS-114
-#### F5.1 Offline-safe prototype — M.RLY-T111 — MS-114
+### E5. Machines link through a hub — M.RLY-T110 — MS-114
+#### F5.1 Spokes survive going offline — M.RLY-T111 — MS-114
 - **S5.1.1 Offline prototype** — M.RLY-T112 — MS-114
   As the architect, an automated throwaway hub/leaf test keeps a spoke offline an hour with events on both sides and
   shows nothing lost or doubled and the KV mirror served offline, before anything depends on it.
@@ -190,7 +192,7 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
   As the owner, two machines are joined to one hub, a spoke survives an hour offline without losing events, runbooks
   are current and 2.0.0 is published.
 
-### E7. Hub foundations — M.RLY-T129 — MS-115
+### E7. One Orchestrator spans machines — M.RLY-T129 — MS-115
 #### F7.1 Orchestrator hub seams — M.RLY-T130 — MS-115
 - **S7.1.1 Seam interfaces** — M.RLY-T131 — MS-115
   As the architect, Orchestrator Core calls IClaims, IPolicySource, IMeterSink, IOrgDirectory and ISessionDirectory.
@@ -252,7 +254,7 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
 - **S9.3.3 Opt-in remote dispatch** — M.RLY-T162 — MS-115
   As a machine owner, my spoke takes dispatched work only when I set AcceptDispatch.
 
-### E10. Hub operations and 3.0 — M.RLY-T163 — MS-115
+### E10. The hub is operable — M.RLY-T163 — MS-115
 #### F10.1 Hub operations — M.RLY-T164 — MS-115
 - **S10.1.1 Hub deploy** — M.RLY-T165 — MS-115
   As the owner, `run.ps1` publishes the hub service and hub server, hub first.
@@ -281,6 +283,8 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
 - **Tests:** NUnit; integration tests run against a throwaway nats-server, never the installed service.
 
 ## 6. Interfaces and dependencies
+**Platform repos used, by concern:** credentials (per-app Relay credentials are stored in Vault): MindAttic.Vault; its consumers: MindAttic.Orchestrator, MindAttic.Tickets, KdpPublish; logging: MindAttic.Log.
+
 - **Uses:** NATS.Net, Grpc.Tools / Google.Protobuf, Spectre.Console.Cli, MindAttic.Vault (credentials),
   MindAttic.Authentication (hub sign-in, MS-115).
 - **Used by:** MindAttic.Orchestrator (daemon and Desktop), MindAttic.Tickets (Desktop and CLI), KdpPublish, Prose.
@@ -301,3 +305,4 @@ E9 200, E10 100; each feature takes its epic's band plus 90, 80 ...
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, design, code and the ticket history. The multi-machine and hub-and-spoke work the reset deferred (old M.RLY-T7..T30, T43, T46, T48, T52..T76) is now planned as MS-113..MS-115 under new story tickets that cite the old IDs. The hub-and-spoke stories change Orchestrator and Tickets code; they live here because design §10 moved that plan into Relay. | MAT-T372 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 8 renamed (epics as outcomes); 3 requires added chaining the milestones (MS-113 waits on MS-8 T90, MS-114 on MS-113 polish T108, MS-115 on MS-114 polish T127). Note: features F3.1/F3.2 and F4.2 change Orchestrator, Tickets.Desktop and KdpPublish code; by the one-owner law those adoptions belong to the consumer repos and should move there when worked | MAT-T464 |
