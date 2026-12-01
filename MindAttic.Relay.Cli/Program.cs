@@ -1,0 +1,23 @@
+using Spectre.Console.Cli;
+
+// Box-drawing table borders need UTF-8 on a Windows console.
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+var app = new CommandApp();
+app.Configure(config =>
+{
+    config.SetApplicationName("relay");
+    config.PropagateExceptions();
+    // An option a command doesn't declare is a CommandParseException naming it, not a silent no-op.
+    config.UseStrictParsing();
+});
+
+try
+{
+    return app.Run(args);
+}
+catch (Exception ex) when (ex is CommandParseException or CommandRuntimeException)
+{
+    Spectre.Console.AnsiConsole.MarkupLine($"[red]{Spectre.Console.Markup.Escape(ex.Message)}[/]");
+    return 2;
+}
