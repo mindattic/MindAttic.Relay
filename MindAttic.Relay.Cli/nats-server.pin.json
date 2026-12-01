@@ -1,0 +1,6 @@
+{
+  "version": "2.15.3",
+  "url": "https://github.com/nats-io/nats-server/releases/download/v2.15.3/nats-server-v2.15.3-windows-amd64.zip",
+  "sha256": "b202c46689a56b17e88939b6c53a25294021b000b9c7225209bcb1bbda347bad",
+  "exeEntry": "nats-server-v2.15.3-windows-amd64/nats-server.exe"
+}

@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="nats-server.pin.json" LogicalName="nats-server.pin.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="MindAttic.Relay.Tests" />
   </ItemGroup>
 
