@@ -19,8 +19,8 @@ internal static class WindowsService
         return new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
     }
 
-    /// <summary>The service's command line: nats-server bound to loopback with JetStream on the Relay store.</summary>
-    public static string BinPath(string exe) => $"\"{exe}\" -a 127.0.0.1 -js -sd \"{RelayPaths.JetStream}\"";
+    /// <summary>The service's command line: nats-server running the generated Relay config.</summary>
+    public static string BinPath(string exe) => $"\"{exe}\" -c \"{RelayPaths.ConfigFile}\"";
 
     public static bool Exists() => Sc("query", Name).ExitCode != ServiceDoesNotExist;
 
@@ -44,6 +44,25 @@ internal static class WindowsService
         {
             Check(Sc("start", Name), "start");
         }
+    }
+
+    /// <summary>Stops the service if it's running (waiting up to <paramref name="timeout"/>), then starts it.</summary>
+    public static void Restart(TimeSpan timeout)
+    {
+        if (IsRunning())
+        {
+            Check(Sc("stop", Name), "stop");
+            var deadline = DateTime.UtcNow + timeout;
+            while (!Sc("query", Name).Output.Contains("STOPPED", StringComparison.Ordinal))
+            {
+                if (DateTime.UtcNow > deadline)
+                {
+                    throw new InvalidOperationException($"The {Name} service didn't stop within {timeout.TotalSeconds:0} s.");
+                }
+                Thread.Sleep(250);
+            }
+        }
+        Start();
     }
 
     private static void Check((int ExitCode, string Output) result, string verb)

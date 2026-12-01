@@ -12,7 +12,7 @@ app.Configure(config =>
     // An option a command doesn't declare is a CommandParseException naming it, not a silent no-op.
     config.UseStrictParsing();
     config.AddCommand<InstallCommand>("install")
-        .WithDescription("Download the pinned nats-server, verify its SHA-256 and install it as an auto-start Windows service.");
+        .WithDescription("Download the pinned nats-server, verify its SHA-256, generate its TLS and credentials config and install it as an auto-start Windows service.");
 });
 
 try
