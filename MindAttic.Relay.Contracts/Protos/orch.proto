@@ -1,0 +1,28 @@
+// Orchestrator contracts: the orch.cmd.show-worker command.
+syntax = "proto3";
+
+package mindattic.relay.orch;
+
+import "relay.proto";
+
+option csharp_namespace = "MindAttic.Relay.Contracts.Orch";
+
+// Command on orch.cmd.show-worker: the dashboard selects the person and the CLI tab working the ticket, and comes forward.
+// login and session are who the asker knows works it; when both are unset the dashboard looks them up itself.
+message ShowWorkerRequest {
+  // The ticket whose worker to show.
+  string id = 1;
+  // The login email that works it, if the asker knows.
+  optional string login = 2;
+  // The CLI session id that works it, if the asker knows.
+  optional string session = 3;
+}
+
+// Reply to ShowWorkerRequest.
+message ShowWorkerReply {
+  mindattic.relay.CommandResult result = 1;
+  // The login the dashboard showed, when it found one.
+  optional string login = 2;
+  // The CLI session the dashboard showed, when it found one.
+  optional string session = 3;
+}

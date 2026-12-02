@@ -1,0 +1,26 @@
+// Relay's own contracts: what every command reply shares.
+syntax = "proto3";
+
+package mindattic.relay;
+
+option csharp_namespace = "MindAttic.Relay.Contracts.Relay";
+
+// How a command went, as the serving app saw it. A command that got no reply at all is the caller's timeout, not a status.
+enum CommandStatus {
+  COMMAND_STATUS_UNSPECIFIED = 0;
+  // The app did what was asked.
+  COMMAND_STATUS_DONE = 1;
+  // The app understood the request but could not act on it (unknown ticket, nobody working it, ...).
+  COMMAND_STATUS_NOT_FOUND = 2;
+  // The request was malformed or missing what the command needs.
+  COMMAND_STATUS_INVALID = 3;
+  // The app tried and failed.
+  COMMAND_STATUS_FAILED = 4;
+}
+
+// The outcome every command reply carries.
+message CommandResult {
+  CommandStatus status = 1;
+  // Plain words for the owner when the status is not DONE ("Ticket M.RLY-T999 doesn't exist").
+  string message = 2;
+}

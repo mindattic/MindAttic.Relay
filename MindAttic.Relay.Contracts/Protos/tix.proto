@@ -1,0 +1,49 @@
+// Tickets contracts: the tix.ticket.changed.<id> event and the tix.cmd.open-ticket command.
+syntax = "proto3";
+
+package mindattic.relay.tix;
+
+import "google/protobuf/timestamp.proto";
+import "relay.proto";
+
+option csharp_namespace = "MindAttic.Relay.Contracts.Tix";
+
+// Event on tix.ticket.changed.<id>: one change to one ticket.
+message TicketChanged {
+  // The ticket id, e.g. M.RLY-T49.
+  string id = 1;
+  // What happened: filed, approved, unapproved, rejected, claimed, released, closed, wont-do, reopened, reworded, assigned,
+  // prioritized, linked, changed.
+  string event = 2;
+  // The repo the ticket belongs to.
+  optional string repo = 3;
+  // The ticket summary at the time.
+  optional string summary = 4;
+  // The database field that changed (status, approval, working, ...); unset when published by the acting app.
+  optional string field = 5;
+  // The field's previous value.
+  optional string old_value = 6;
+  // The field's new value.
+  optional string new_value = 7;
+  // Who works it, for claimed: the login's email.
+  optional string login = 8;
+  // Who works it, for claimed: the CLI session id.
+  optional string session = 9;
+  // The ticket database's change-feed sequence number; unset when the acting app published it.
+  optional int64 seq = 10;
+  // When it happened.
+  google.protobuf.Timestamp at = 11;
+  // Where it came from: tickets-db (the change feed) or orchestrator (published as it acted).
+  string source = 12;
+}
+
+// Command on tix.cmd.open-ticket: Tickets.Desktop shows the ticket and comes forward.
+message OpenTicketRequest {
+  // The ticket to open.
+  string id = 1;
+}
+
+// Reply to OpenTicketRequest.
+message OpenTicketReply {
+  mindattic.relay.CommandResult result = 1;
+}

@@ -4,7 +4,16 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>MindAttic.Relay.Contracts</RootNamespace>
     <PackageId>MindAttic.Relay.Contracts</PackageId>
-    <Description>MindAttic.Relay contracts: subject builders and validators shared by every app on the bus.</Description>
+    <Description>MindAttic.Relay contracts: Protocol Buffers message types, subject builders and validators shared by every app on the bus.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\*.proto" ProtoRoot="Protos" GrpcServices="None" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.36.2" />
+    <PackageReference Include="Grpc.Tools" Version="2.86.0" PrivateAssets="all" />
+  </ItemGroup>
 
 </Project>
