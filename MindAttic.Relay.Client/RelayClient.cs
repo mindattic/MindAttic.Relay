@@ -8,7 +8,7 @@ namespace MindAttic.Relay.Client;
 /// An app's one connection to the relay. Construction and <see cref="Start"/> never block or throw: connecting runs in
 /// the background and keeps retrying with backoff while the relay is offline, and NATS reconnects without limit after.
 /// </summary>
-public sealed class RelayClient : IAsyncDisposable
+public sealed partial class RelayClient : IAsyncDisposable
 {
     private readonly ILogger _logger;
     private readonly TimeSpan _retryWait;
