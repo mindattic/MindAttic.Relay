@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>MindAttic.Relay.Contracts</RootNamespace>
+    <PackageId>MindAttic.Relay.Contracts</PackageId>
+    <Description>MindAttic.Relay contracts: subject builders and validators shared by every app on the bus.</Description>
+  </PropertyGroup>
+
+</Project>

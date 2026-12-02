@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MindAttic.Relay.Cli\MindAttic.Relay.Cli.csproj" />
+    <ProjectReference Include="..\MindAttic.Relay.Contracts\MindAttic.Relay.Contracts.csproj" />
   </ItemGroup>
 
 </Project>
