@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="MindAttic.Relay.Cli/MindAttic.Relay.Cli.csproj" />
+  <Project Path="MindAttic.Relay.Client/MindAttic.Relay.Client.csproj" />
   <Project Path="MindAttic.Relay.Contracts/MindAttic.Relay.Contracts.csproj" />
   <Project Path="MindAttic.Relay.Tests/MindAttic.Relay.Tests.csproj" />
 </Solution>
