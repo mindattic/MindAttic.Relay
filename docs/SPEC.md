@@ -66,7 +66,7 @@ A pinned, credentialed, loopback NATS + JetStream service installed and operated
 #### F1.1 Install and run server — M.RLY-T83 — MS-8
 - **S1.1.1 Solution scaffold** — M.RLY-T91 — MS-8
   As the owner, `MindAttic.Relay.slnx` holds the `relay` CLI (net10.0, Spectre.Console.Cli), an NUnit test project and
-  `run.ps1` that deploys to `R:\MindAttic\Apps\MindAttic.Relay`. Acceptance: Given a clean clone, when I build, then
+  `run.ps1` that deploys to `<Release folder>\MindAttic.Relay`. Acceptance: Given a clean clone, when I build, then
   `relay --help` runs.
 - **S1.1.2 Pinned server download** — M.RLY-T39 — MS-8
   As the owner, `relay install` downloads the pinned nats-server, verifies its SHA-256 and installs an auto-start

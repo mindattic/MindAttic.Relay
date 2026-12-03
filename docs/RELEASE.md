@@ -14,7 +14,7 @@ library, so MindAttic desktop apps on the same machine send each other events an
 
 ## 2. The milestone: MindAttic.Relay 1.0, single-machine bus {#milestone}
 - **Milestone:** MS-8, "Relay 1.0: Orchestrator and Tickets talk over a local Relay"
-- **Published means:** internal tool. The `relay` CLI is deployed to `R:\MindAttic\Apps\MindAttic.Relay`;
+- **Published means:** internal tool. The `relay` CLI is deployed to `<Release folder>\MindAttic.Relay`;
   `MindAttic.Relay.Contracts` and `MindAttic.Relay.Client` are NuGet packages on the workspace feed.
 - **The natural stopping point:** one machine runs a pinned, credentialed, loopback-only NATS server installed by
   `relay install`; the contracts and client packages are stable and documented; Orchestrator.Desktop and
@@ -25,7 +25,7 @@ library, so MindAttic desktop apps on the same machine send each other events an
 ## 3. Done when (acceptance checks)
 Each line is also a `tickets milestone check`.
 1. build — `MindAttic.Relay.slnx` builds clean on main.
-2. exists — `relay.exe` deployed under `R:\MindAttic\Apps\MindAttic.Relay` and the Contracts and Client packages
+2. exists — `relay.exe` deployed under `<Release folder>\MindAttic.Relay` and the Contracts and Client packages
    on the workspace NuGet feed.
 3. harness — the client integration tests pass against a throwaway nats-server (publish/subscribe, request/reply,
    reconnect after server restart, unauthenticated and non-TLS connections refused).
